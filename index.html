@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalyst Design System Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The SPA is designed as an interactive dashboard to introduce the Catalyst Design System. The structure consists of a sticky top navigation for easy access to four key sections: Overview, Principles, Features, and Success Metrics. This non-linear, thematic structure was chosen to transform the static PRD into an engaging, explorable experience. It allows users (designers, developers, stakeholders) to quickly grasp the system's value and structure by interacting with elements like the tabbed "System Explorer" and the visualized "Success Metrics" chart, promoting discovery over passive reading. -->
+    <!-- Visualization & Content Choices: 
+        - PRD: Introduction & Goals -> Goal: Inform -> Presentation: Two-column text and card layout -> Interaction: None -> Justification: Clearly separates the high-level purpose from specific user and company objectives for easy digestion.
+        - PRD: Guiding Principles -> Goal: Inform/Organize -> Presentation: Grid of styled cards with icons -> Interaction: Subtle hover effects -> Justification: Makes the core tenets of the system visually distinct and memorable.
+        - PRD: Key Features & Scope -> Goal: Organize/Explore -> Presentation: Interactive tabbed interface -> Interaction: JS-powered content switching on click -> Justification: Allows users to actively explore the system's structure (Foundations, Components, Documentation) without being overwhelmed by a long list. This is the primary interactive element.
+        - PRD: Success Metrics -> Goal: Compare/Inform -> Presentation: Chart.js Horizontal Bar Chart -> Interaction: Tooltips on hover -> Justification: Translates abstract goals (e.g., 'Adoption Rate') into tangible, visual targets, making them more impactful than a simple list.
+        - Library/Method: All visual elements are built with HTML/Tailwind CSS and a Canvas-based chart from Chart.js. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link:hover {
+            color: #059669;
+        }
+        .nav-link.active {
+            color: #059669;
+            border-bottom-color: #059669;
+        }
+        .tab-btn {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .tab-btn.active {
+            background-color: #059669;
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="text-center py-10 px-4 bg-white border-b border-gray-200">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight">Catalyst Design System</h1>
+        <p class="mt-2 text-lg text-gray-600">An interactive overview of our new visual and interactive language.</p>
+    </header>
+
+    <nav id="navbar" class="sticky top-0 bg-white/80 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex justify-center items-center h-16 space-x-6 md:space-x-10">
+                <a href="#overview" class="nav-link text-gray-600 font-medium pb-1 border-b-2 border-transparent">Overview</a>
+                <a href="#principles" class="nav-link text-gray-600 font-medium pb-1 border-b-2 border-transparent">Principles</a>
+                <a href="#features" class="nav-link text-gray-600 font-medium pb-1 border-b-2 border-transparent">Features</a>
+                <a href="#metrics" class="nav-link text-gray-600 font-medium pb-1 border-b-2 border-transparent">Success Metrics</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto p-4 md:p-8 space-y-24">
+
+        <section id="overview" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Vision & Goals</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                This section outlines the core purpose of the Catalyst system. It defines what we aim to achieve for our users and the company, establishing a clear vision for a more cohesive, efficient, and high-quality product ecosystem.
+            </p>
+            <div class="grid md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-3">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-3">Introduction & Purpose</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        <strong>Catalyst</strong> is a new, comprehensive design system that will provide a unified set of principles, guidelines, and reusable components for designing and building our products. Our goal is to create a more cohesive user experience, improve the efficiency of our design and development teams, and establish a single source of truth for our product's visual and interactive language.
+                        <br><br>
+                        This system is heavily inspired by the principles of <strong>Google's Material Design</strong>, focusing on creating a visual language that is intentional, adaptable, and beautiful. We aim to synthesize the principles of good design with the innovation of technology.
+                    </p>
+                </div>
+                <div class="md:col-span-2 space-y-4">
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                        <h4 class="font-bold text-lg text-emerald-700 mb-2">User Goals</h4>
+                        <p class="text-gray-600">Deliver a more consistent, intuitive, and accessible user experience across all our products and platforms.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                        <h4 class="font-bold text-lg text-emerald-700 mb-2">Company Goals</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Increase Efficiency</li>
+                            <li>Improve Quality & Cohesion</li>
+                            <li>Strengthen Brand Identity</li>
+                            <li>Simplify Maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="principles" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Guiding Principles</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                These four principles are the philosophical foundation of Catalyst. Inspired by Material Design, they guide our design decisions and ensure that every part of the system works together to create an experience that is intuitive, meaningful, and adaptable.
+            </p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 transition-transform hover:-translate-y-1">
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Material is the Metaphor</h3>
+                    <p class="text-gray-600">Inspired by the physical world, we use surfaces, light, and shadow to create a sense of tangibility and convey information.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 transition-transform hover:-translate-y-1">
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Bold, Graphic, Intentional</h3>
+                    <p class="text-gray-600">Using print design principles—typography, grids, and color—to create hierarchy, meaning, and focus.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 transition-transform hover:-translate-y-1">
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Motion Provides Meaning</h3>
+                    <p class="text-gray-600">Thoughtful animations and transitions guide the user, provide feedback, and create a seamless experience.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 transition-transform hover:-translate-y-1">
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Adaptable System</h3>
+                    <p class="text-gray-600">Flexible enough for web, iOS, and Android, while respecting platform-specific conventions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">System Features & Scope</h2>
+             <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                Explore the building blocks of the Catalyst system. This interactive section details the scope of our design foundations, the library of reusable components, and the documentation that brings it all together. Click through the tabs to discover what's inside.
+            </p>
+            <div class="w-full max-w-3xl mx-auto">
+                <div class="mb-6 flex justify-center bg-gray-100 rounded-full p-1.5 shadow-inner">
+                    <button class="tab-btn w-full py-2.5 px-4 rounded-full font-medium text-gray-700 active" data-tab="foundations">Foundations</button>
+                    <button class="tab-btn w-full py-2.5 px-4 rounded-full font-medium text-gray-700" data-tab="components">Components</button>
+                    <button class="tab-btn w-full py-2.5 px-4 rounded-full font-medium text-gray-700" data-tab="documentation">Documentation</button>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md border border-gray-200 min-h-[300px]">
+                    <div id="foundations-content" class="tab-content">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Foundations</h3>
+                        <p class="text-gray-600 mb-6">The fundamental rules that define our visual language.</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">🎨</span> <div><strong>Color System:</strong> A defined palette with semantic names and accessibility guidance.</div></li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">✒️</span> <div><strong>Typography Scale:</strong> 13 responsive styles for all text from headlines to captions.</div></li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">🔲</span> <div><strong>Grid & Layout System:</strong> Guidelines for creating consistent and responsive layouts.</div></li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">🧩</span> <div><strong>Iconography Library:</strong> A curated set of system icons with clear usage guidelines.</div></li>
+                             <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">💠</span> <div><strong>Shape System:</strong> A system for applying consistent corner radii and shapes.</div></li>
+                        </ul>
+                    </div>
+                    <div id="components-content" class="tab-content hidden">
+                         <h3 class="text-2xl font-semibold text-gray-800 mb-4">Components</h3>
+                         <p class="text-gray-600 mb-6">A comprehensive library of reusable UI building blocks.</p>
+                         <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-gray-700">
+                            <div><h4 class="font-semibold text-gray-800">Actions:</h4><p>Buttons (standard, FAB), Icon Buttons</p></div>
+                            <div><h4 class="font-semibold text-gray-800">Input:</h4><p>Text Fields, Checkboxes, Sliders</p></div>
+                            <div><h4 class="font-semibold text-gray-800">Navigation:</h4><p>App Bars, Tabs, Navigation Drawers</p></div>
+                            <div><h4 class="font-semibold text-gray-800">Display:</h4><p>Cards, Lists, Dialogs, Sheets</p></div>
+                            <div class="sm:col-span-2"><h4 class="font-semibold text-gray-800">Communication:</h4><p>Snackbars, Banners, Tooltips</p></div>
+                         </div>
+                    </div>
+                    <div id="documentation-content" class="tab-content hidden">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Documentation</h3>
+                        <p class="text-gray-600 mb-6">A public website serving as the single source of truth for the entire system.</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">📖</span> <div><strong>Principles & Guidelines:</strong> The "why" behind our design choices.</div></li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">💻</span> <div><strong>Component Docs:</strong> Usage examples and code snippets for developers.</div></li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-3 text-xl">🚀</span> <div><strong>Getting Started Guides:</strong> Tutorials for designers and developers to adopt the system.</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metrics" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">Measuring Success</h2>
+             <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+                The success of Catalyst will be measured by its impact on our products and teams. This chart visualizes our key performance indicators, representing the tangible goals we aim to achieve in efficiency, quality, and team satisfaction. Hover over each bar for more details.
+            </p>
+            <div class="chart-container bg-white p-4 md:p-6 rounded-xl shadow-md border border-gray-200">
+                <canvas id="successMetricsChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 mt-16 border-t border-gray-200">
+        <p class="text-gray-500">Catalyst Design System Initiative</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                        if (content.id === `${target}-content`) {
+                            content.classList.remove('hidden');
+                        }
+                    });
+                });
+            });
+
+            const chartCtx = document.getElementById('successMetricsChart').getContext('2d');
+            const metricsData = {
+                labels: ['Team Satisfaction', 'UI Bug Reduction', 'Time to Market Reduction', 'Adoption Rate'],
+                datasets: [{
+                    label: 'Target Goal',
+                    data: [90, 40, 25, 80],
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.6)',
+                        'rgba(239, 68, 68, 0.6)',
+                        'rgba(59, 130, 246, 0.6)',
+                        'rgba(249, 115, 22, 0.6)',
+                    ],
+                    borderColor: [
+                         'rgba(16, 185, 129, 1)',
+                        'rgba(239, 68, 68, 1)',
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(249, 115, 22, 1)',
+                    ],
+                    borderWidth: 1
+                }]
+            };
+
+            const successMetricsChart = new Chart(chartCtx, {
+                type: 'bar',
+                data: metricsData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    let value = context.raw;
+                                    let metric = context.label;
+
+                                    if(metric === 'Team Satisfaction') return ` Target: ${value}/100 score`;
+                                    if(metric === 'Adoption Rate') return ` Target: ${value}% of projects`;
+                                    return ` Target: ${value}% reduction`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Target Value / Percentage'
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false,
+                                callback: function(value, index, values) {
+                                    const label = this.getLabelForValue(value);
+                                    return label.length > 16 ? label.substring(0, 16) + '...' : label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 80) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
